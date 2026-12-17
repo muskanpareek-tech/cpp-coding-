@@ -1,0 +1,45 @@
+//program to understand multi level inheritance
+#include<iostream>
+using namespace std;
+class A
+{
+  private:
+  int a;
+  protected:
+  int b=10;
+  public:
+  void displayA()
+  {
+     cout<<"member function of class A"<<endl;
+  }
+};
+class B: public A
+{
+  public:
+  void displayB()
+  {
+     cout<<"member function of class B"<<endl;
+     cout<<"protected data member:"<<b<<endl;
+  }
+};
+class C: public B
+{
+  public:
+  void displayC()
+  {
+     cout<<"member function of class C"<<endl;
+  }
+};
+int main()
+{
+	A c1;
+	c1.displayA();
+	B c2;
+	c2.displayA();
+	c2.displayB();
+	C c3;
+	c3.displayA();
+	c3.displayB();
+	c3.displayC();
+	return 0;
+}
